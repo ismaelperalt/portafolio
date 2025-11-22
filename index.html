@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portafolio — Ismael Peralta</title>
+
+    <!-- Google Font (opcional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="estilo.css">
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+</head>
+
+<body>
+    <div class="site">
+        <header class="topbar fade-in">
+            <div class="brand">
+                <div class="logo">IP</div>
+                <div>
+                    <div class="site-title">Ismael Peralta</div>
+                    <div class="site-sub">Desarrollador Full Stack</div>
+                </div>
+            </div>
+
+            <nav class="nav" aria-label="Principal">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Proyectos</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+                <button id="themeToggle" title="Cambiar tema" class="btn btn-ghost">☀️</button>
+            </nav>
+
+            <button class="hambutton" id="openMenu" aria-label="Abrir menú">☰</button>
+        </header>
+
+        <!-- HERO -->
+        <section id="home" class="hero fade-in">
+            <div class="hero-left">
+                <span class="eyebrow">Desarrollador Full Stack</span>
+                <h1>Hola, soy <span style="color:var(--accent);" class="typed"></span> <br>Desarrollo soluciones de
+                    backend y frontend</h1>
+                <p>Me especializo en crear aplicaciones robustas usando Java (Spring), JavaScript (Node/React), bases de
+                    datos SQL y soluciones de backend con integración a APIs.</p>
+
+                <div class="cta-row">
+                    <button class="btn btn-primary"
+                        onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contactar</button>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/drwinps?mibextid=wwXIfr&rdid=VLLXOGCARdZGq3S5&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1ADW8zKZUt%2F%3Fmibextid%3DwwXIfr#" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/ismadar90/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://github.com/ismaelperalt" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/ismael-peralta-9a3837289/?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    </div>
+
+                </div>
+            </div>
+
+            <aside class="profile">
+                <div class="avatar">IP</div>
+                <div>
+                    <h3>Ismael Peralta</h3>
+                    <small>Ingeniero de Software • Ecuador</small>
+                    <p style="color:var(--muted); margin-top:8px;">Apasionado por automatización, backend y crear
+                        interfaces limpias y accesibles.</p>
+                    <div style="margin-top:10px;">
+                        <span class="tag">Java</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">React - JavaScript</span>
+                        <span class="tag">PostgreSQL</span>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- About / Projects / Skills / Contact grouped -->
+        <div class="container-grid">
+            <section id="about" class="fade-in">
+                <h3>Sobre mí</h3>
+                <p style="color:var(--muted); margin-top:8px;">
+                    Desarrollo soluciones de backend y frontend. Tengo experiencia trabajando con Java, Spring Boot,
+                    APIs REST, integración con bases de datos y automatización de procesos.
+                    Busco proyectos donde aportar buenas prácticas, pruebas y diseño de arquitecturas limpias.
+                </p>
+            </section>
+
+            <section id="projects" class="fade-in">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <h3>Proyectos</h3>
+                    <small style="color:var(--muted)">Haz clic en una tarjeta para ver más</small>
+                </div>
+
+                <div class="projects-grid" style="margin-top:12px;">
+                    <!-- Project 1 -->
+                    <div class="card" data-title="Sistema de Inscripciones"
+                        data-desc="Sistema en Java + Spring Boot para la gestión de inscripciones, con PostgreSQL y validaciones."
+                        data-demo="#"
+                        data-repo="https://github.com/ismaelperalt/RegistrarAspirante"
+                        onclick="openModal(this)">
+                        <div class="thumb"><img src="img/Proyecto1.jpg" alt="Sistema de Inscripciones">
+                        </div>
+                        <h4>Sistema de Inscripciones - Java</h4>
+                        <p>Backend en Spring Boot, endpoints REST, gestión de inscripciones y subida a base de datos
+                            PostgreSQL.</p>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="card" data-title="Scraper y OCR"
+                        data-desc="Proyecto en Python con Selenium, EasyOCR y procesamiento de imágenes para extraer datos."
+                        data-demo="#" 
+                        data-repo="https://github.com/ismaelperalt/WebScraping"
+                        onclick="openModal(this)">
+                        <div class="thumb"><img src="img/proyecto2.jpg" alt="Portafolio"></div>
+                        <h4>WebScraping - Python</h4>
+                        <p>Automatización para extracción de datos desde portales oficiales, usando OCR y validación de cédulas
+                            desde CSV.</p>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="card" data-title="Portafolio Web"
+                        data-desc="Este portafolio: HTML, CSS y JS con diseño responsivo." data-demo="#"
+                        data-repo="https://github.com/ismaelperalt"
+                        onclick="openModal(this)">
+                        <div class="thumb"><img src="img/Proyecto3.png" alt="Portafolio"></div>
+                        <h4>Portafolio Web - Html, CSS y JavaScript</h4>
+                        <p>Landing moderna con modo oscuro, grid de proyectos, formulario de contacto y animaciones
+                            sutiles.</p>
+                    </div>
+
+                    <!-- Proyect 4 -->
+                    <div class="card" 
+                    data-title="CoordendasLatitudLongitud" 
+                    data-desc="Sistema automatización desarrollado en Python"
+                    data-repo="https://github.com/ismaelperalt/CoordendasLatitudLongitud"    
+                    onclick="openModal(this)">
+                        <div class="thumb"> <img src="img/proyecto4.jpg" alt="Coordendas"></div>
+                        <h4>Coordendas Latitud y Longitud - Python</h4>
+                        <p>Sistema automatización para la extracción de datos como Latitud y Longitud, consumiendo un servicio externo de Google maps  </p>
+                    </div>
+
+                    <div class="card" 
+                    data-title="Proyecto 5" 
+                    data-desc="Tecnologia de backend mas postgres"
+                    data-repo="https://github.com/ismaelperalt/Crud-Nestsj-PrismaPostgres" 
+                        onclick="openModal(this)">
+                        <div class="thumb"><img src="img/proyecto5.jpg" alt="Nestjs-Crud"></div>
+                        <h4>Crud-Nestsj-PrismaPostgres</h4>
+                        <p>Crud basico para listar, crear, actualizar y eliminar tareas trabajando con nestjs, prisma convinado postgres</p>
+                    </div>
+
+                    <div class="card" 
+                    data-title="Proyecto 6" 
+                    data-desc="Mas proyectos adicionales en mi repositorio....."
+                    data-repo="https://github.com/ismaelperalt"  
+                        onclick="openModal(this)">
+                        <div class="thumb"><img src="img/proyecto6.jpg" alt=""></div>
+                        <h4>Proyectos, Ejercicios y Pruebas</h4>
+                        <p>Mas proyectos de interes. Ejercicios desarrollados en modo de prueba para generar mas conocimientos</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills" class="fade-in">
+                <h3>Habilidades</h3>
+                <div style="margin-top:12px" class="skills">
+                    <div class="skill">Java • Spring Boot/ JPA/ Spring Web</div>
+                    <div class="skill">Node.js • Express</div>
+                    <div class="skill">Node.js • Nestjs</div>
+                    <div class="skill">PostgreSQL • SQL</div>
+                    <div class="skill">Python • Pandas/ OCR/ Numpy</div>
+                    <div class="skill">PostgreSQL</div>
+                    <div class="skill">Docker • CI/CD</div>
+                    <div class="skill">Testing • JUnit • Jest</div>
+                    <div class="skill">React</div>
+                    <div class="skill">Github</div>
+
+                </div>
+            </section>
+
+            <section id="contact" class="fade-in">
+                <h3>Contacto</h3>
+                <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" class="form">
+
+                    <input type="hidden" name="access_key" value="f2cb76ff-fef4-4fdf-83b6-aeccf0817994">
+
+                    <input type="text" name="name" placeholder="Tu nombre" required />
+                    <input type="email" name="email" placeholder="Tu correo" required />
+                    <input type="text" name="subject" placeholder="Asunto" />
+                    <textarea name="message" placeholder="Escribe tu mensaje..." required></textarea>
+
+                    <div style="grid-column:1/-1; display:flex; gap:12px; justify-content:flex-end;">
+                        <button type="reset" class="btn btn-ghost">Limpiar</button>
+                        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+                    </div>
+                </form>
+
+            </section>
+        </div>
+
+        <footer>
+            © <span id="year"></span> Ismael Peralta — Construyendo software con pasión.
+        </footer>
+    </div>
+
+    <!-- Project modal -->
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <h3 id="modalTitle">Título</h3>
+                    <small id="modalSub" style="color:var(--muted)">Descripción de proyecto</small>
+                </div>
+                <div>
+                    <button id="modalClose" class="close-btn">Cerrar ✕</button>
+                </div>
+            </div>
+            <div style="margin-top:12px;" id="modalBody">
+                <p style="color:var(--muted)">Aquí va la descripción completa del proyecto, screenshots, tecnologías y
+                    enlaces a demo/repositorio.</p>
+            </div>
+        </div>
+    </div>
+    <script src="scritp.js"></script>
+</body>
+
+</html>
