@@ -11,10 +11,13 @@ themeToggle.addEventListener('click', () => {
 });
 
 // Mobile menu (simple)
+// Mobile menu (simple)
 const openMenu = document.getElementById('openMenu');
-openMenu.addEventListener('click', () => {
-    // For simplicity: toggle nav visibility
-    const nav = document.querySelector('nav.nav');
+const nav = document.querySelector('nav.nav');
+
+openMenu.addEventListener('click', (e) => {
+    e.stopPropagation();
+
     if (nav.style.display === 'flex') {
         nav.style.display = '';
     } else {
@@ -29,6 +32,40 @@ openMenu.addEventListener('click', () => {
         nav.style.boxShadow = '0 10px 30px rgba(2,6,23,0.6)';
     }
 });
+
+// Cerrar al hacer clic fuera
+document.addEventListener('click', (e) => {
+    if (
+        nav.style.display === 'flex' &&
+        !nav.contains(e.target) &&
+        !openMenu.contains(e.target)
+    ) {
+        nav.style.display = '';
+    }
+});
+
+// Cerrar al hacer clic en un enlace
+nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        nav.style.display = '';
+    });
+});
+
+// 🔥 Resetear menú al regresar a escritorio
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+        nav.style.display = '';
+        nav.style.flexDirection = '';
+        nav.style.position = '';
+        nav.style.right = '';
+        nav.style.top = '';
+        nav.style.background = '';
+        nav.style.padding = '';
+        nav.style.borderRadius = '';
+        nav.style.boxShadow = '';
+    }
+});
+
 
 // Modal for projects
 function openModal(el) {
@@ -69,7 +106,7 @@ function openRepo(e, repoUrl) {
 }
 
     var typed = new Typed(".typed", {
-        strings: ["Darwin Ismael P."],
+        strings: ["Ismael P."],
         typeSpeed: 70,
         backSpeed: 50,
         loop: true
